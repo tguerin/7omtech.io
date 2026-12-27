@@ -1,0 +1,74 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# --- Former Jekyll URLs (/:year/:month/:slug/) ---
+[[redirects]]
+  from = "/2023/05/becoming-apple-developer/*"
+  to = "/devlogs/becoming-apple-developer/"
+  status = 301
+
+[[redirects]]
+  from = "/2023/06/translucent-navigation-bar/*"
+  to = "/devlogs/translucent-navigation-bar/"
+  status = 301
+
+[[redirects]]
+  from = "/2023/08/introducing-newton-particles/*"
+  to = "/devlogs/introducing-newton-particles/"
+  status = 301
+
+[[redirects]]
+  from = "/2024/07/elliptic-gradient/*"
+  to = "/devlogs/elliptic-gradient/"
+  status = 301
+
+[[redirects]]
+  from = "/2025/12/testreviewer/*"
+  to = "/devlogs/"
+  status = 301
+
+[[redirects]]
+  from = "/2025/12/mowgli/*"
+  to = "/devlogs/mowgli/"
+  status = 301
+
+[[redirects]]
+  from = "/2025/12/newton-evolution/*"
+  to = "/devlogs/newton-evolution/"
+  status = 301
+
+[[redirects]]
+  from = "/2026/07/rive-viewmodel-generator/*"
+  to = "/devlogs/rive-viewmodel-generator/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/*"
+  to = "/devlogs/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/*"
+  to = "/devlogs/"
+  status = 301
+
+# --- The games have their own pages; the list of them is the arcade ---
+[[redirects]]
+  from = "/games"
+  to = "/studio/"
+  status = 301
+
+# --- Short French aliases for the game terms ---
+[[redirects]]
+  from = "/games/:slug/cgu"
+  to = "/fr/games/:slug/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/games/:slug/confidentialite"
+  to = "/fr/games/:slug/privacy/"
+  status = 301

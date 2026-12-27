@@ -1,0 +1,41 @@
+{
+  "solitaire": {
+    "trim": "#d9a441",
+    "body": "#0b1220",
+    "glow": "#2fd07f",
+    "stick": "#f2c21b",
+    "buttons": ["#e8e6df", "#e8e6df", "#d63a35", "#e9b52a", "#3b93d0", "#d63a35", "#e9b52a", "#3b93d0"],
+    "screen": { "top": 0, "height": 0.535 },
+    "panel": ["#0d6b43", "#063d28"],
+    "marquee": { "colors": ["#1f9a5c", "#0a5a38", "#043322"], "line": "#e8c35c", "logo": "/games/solitaire/title.webp", "logoWidth": 0.66, "suits": true },
+    "side": {
+      "colors": ["#0f7a4c", "#053a26"],
+      "line": "#d9b24f",
+      "pictures": [
+        { "src": "/games/solitaire/backs/dragon.webp", "x": 0.36, "y": 0.42, "width": 0.4, "rotate": -24 },
+        { "src": "/games/solitaire/decks/galaxy/queen.webp", "x": 0.52, "y": 0.4, "width": 0.4, "rotate": -4 },
+        { "src": "/games/solitaire/decks/sakura/king.webp", "x": 0.68, "y": 0.43, "width": 0.4, "rotate": 16 },
+        { "src": "/games/solitaire/title.webp", "x": 0.46, "y": 0.7, "width": 0.7, "rotate": -8 }
+      ]
+    }
+  },
+  "itchy-trigger": {
+    "trim": "#c0622f",
+    "body": "#17100d",
+    "glow": "#ff7a3d",
+    "stick": "#d8291f",
+    "buttons": ["#e8e6df", "#e8e6df", "#d8291f", "#d8291f", "#d8291f", "#d8291f", "#d8291f", "#d8291f"],
+    "screen": { "top": 0.15, "height": 0.535 },
+    "panel": ["#6b2f1a", "#3a170c"],
+    "marquee": { "colors": ["#ffd98a", "#e8792b", "#7c2a12"], "line": "#ffce7a", "logo": "/games/itchy-trigger/logo.webp", "logoWidth": 0.36, "suits": false },
+    "side": {
+      "colors": ["#c9682f", "#3a150a"],
+      "line": "#ffb35c",
+      "background": "/games/itchy-trigger/street-back.webp",
+      "pictures": [
+        { "src": "/games/itchy-trigger/duelists/sheriff-draw.webp", "x": 0.46, "y": 0.5, "width": 0.98, "rotate": 0 },
+        { "src": "/games/itchy-trigger/logo.webp", "x": 0.46, "y": 0.85, "width": 0.7, "rotate": -6 }
+      ]
+    }
+  }
+}

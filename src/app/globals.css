@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-mid: var(--surface-mid);
+  --color-surface-high: var(--surface-high);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-emerald: #10b981;
+  --color-gold: #f59e0b;
+  --color-amber: #f97316;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-commissioner), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-tile: 8px;
+  --radius-card: 14px;
+  --ease-crisp: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Daylight: the site about Thomas. */
+:root {
+  color-scheme: light;
+  --surface: #f7f7fb; --surface-low: #ffffff; --surface-mid: #ffffff; --surface-high: #e9eaf4;
+  --ink: #12131f; --muted: #55576a; --line: #dcdeea; --line-strong: #b0b3c7;
+  --accent: #2a35e0; --on-accent: #ffffff;
+}
+/* Night: the arcade. */
+/* The arcade, and any game without colours of its own. :where keeps it weaker than the rules of the games. */
+:root:has(:where([data-world]:not([data-world="day"]))) {
+  color-scheme: dark;
+  --surface: #0c0a0e; --surface-low: #151218; --surface-mid: #1d1922; --surface-high: #2b2531;
+  --ink: #f4f1ff; --muted: #b8b0bd; --line: #312b36; --line-strong: #63586b;
+  --accent: #ffc23d; --on-accent: #2a1800;
+}
+:root:has([data-world="solitaire"]) {
+  color-scheme: dark;
+  --surface: #04231a; --surface-low: #072e22; --surface-mid: #0a382a; --surface-high: #0f4a38;
+  --ink: #f2fbf6; --muted: #b3d3c4; --line: #17503d; --line-strong: #2f7a60;
+  --accent: #ffa92b; --on-accent: #331400;
+}
+:root:has([data-world="itchy-trigger"]) {
+  color-scheme: dark;
+  --surface: #1f0d07; --surface-low: #2b130a; --surface-mid: #351a0e; --surface-high: #4a2715;
+  --ink: #ffeccd; --muted: #dcbd94; --line: #54301b; --line-strong: #8a5630;
+  --accent: #ffbf55; --on-accent: #341100;
+}
+
+@layer base {
+  html { scroll-padding-top: 88px; }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@utility glass {
+  background: var(--surface-low);
+  border: 1px solid var(--line);
+}
+@utility glass-hover {
+  transition: border-color 220ms var(--ease-crisp), transform 220ms var(--ease-crisp);
+  &:hover, &:focus-within { border-color: var(--accent); }
+}
+/* Marquee letters. */
+@utility wide { font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
+@utility page { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
+@utility meta { @apply text-sm leading-5 text-muted; }
+@utility tag { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-[13px] leading-5 text-muted; }
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-tile px-5 font-display text-sm font-semibold whitespace-nowrap;
+  transition: transform 150ms var(--ease-crisp), opacity 150ms, border-color 150ms;
+  &:active { transform: scale(0.97); }
+}
+@utility btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  &:hover { transform: translateY(-2px); }
+}
+@utility btn-ghost {
+  @apply border border-line-strong bg-surface-low;
+  &:hover { border-color: var(--accent); }
+}
+
+/* Long-form text: devlogs and legal pages. */
+.prose { max-width: 70ch; }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { font-size: 1.65rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; margin-top: 2.2em; }
+.prose h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; margin-top: 1.8em; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose ul { list-style: disc; padding-left: 1.3em; }
+.prose ol { list-style: decimal; padding-left: 1.5em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--accent); }
+.prose blockquote { padding: 1rem 1.25rem; background: var(--surface-low); border-radius: 12px; }
+.prose img, .prose video, .prose iframe { max-width: 100%; border-radius: 12px; }
+.prose video { height: auto; max-height: 75vh; }
+.prose iframe { border: 1px solid var(--line); background: white; }
+.prose p[style] { color: var(--muted) !important; }
+.prose pre { overflow-x: auto; padding: 1.1rem 0; border: 1px solid var(--line); border-radius: 12px; background: #101014; color: #e6e6ea; font-size: 14px; line-height: 1.6; }
+.prose pre code { display: grid; min-width: max-content; }
+.prose pre [data-line] { padding: 0 1.1rem; }
+.prose code { font-family: var(--font-mono); }
+.prose :not(pre) > code { overflow-wrap: anywhere; padding: 0.15em 0.4em; border-radius: 6px; background: var(--surface-high); font-size: 0.86em; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* ---------- Game worlds ---------- */
+
+.bleed { width: 100vw; margin-inline: calc(50% - 50vw); }
+
+/* Itchy Trigger: planks of the saloon, letters of its sign. */
+.wood {
+  background: #4a2715 url("/games/itchy-trigger/wood.webp") center / 720px auto;
+  border: 2px solid #26120a;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(255 214 160 / 0.25), 0 14px 34px -12px rgb(30 8 0 / 0.7);
+  color: #ffeccd;
+}
+.sign {
+  font-family: var(--font-rye), serif;
+  color: #ffd98a;
+  text-shadow: 0 2px 0 #7a3a10, 0 4px 0 #2a1006, 0 8px 18px rgb(0 0 0 / 0.45);
+}
+.btn-west {
+  background: linear-gradient(#e2502e, #a81f12);
+  color: #fff3dc;
+  border: 2px solid #ffbf55;
+  box-shadow: 0 0 0 2px #3a1206, 0 8px 18px -6px rgb(60 10 0 / 0.8);
+}
+.btn-west:hover, .btn-felt:hover { transform: translateY(-2px); }
+
+/* Solitaire: marker titles and the glossy orange button of the game. */
+.marker { font-family: var(--font-marker), cursive; }
+.btn-felt {
+  background: linear-gradient(#ffa516, #f07800);
+  color: #3a1200;
+  box-shadow: 0 4px 0 #7a2400, 0 12px 22px -8px rgb(0 0 0 / 0.7);
+}
+
+.air { position: absolute; display: block; opacity: 0; will-change: transform, opacity; animation: air-fall linear infinite; }
+.air-petals { width: calc(12px * var(--size)); height: calc(9px * var(--size)); background: currentColor; border-radius: 80% 10% 80% 20%; }
+.air-snow { width: calc(6px * var(--size)); height: calc(6px * var(--size)); background: currentColor; border-radius: 50%; }
+.air-bubbles { width: calc(13px * var(--size)); height: calc(13px * var(--size)); border: 1.5px solid currentColor; border-radius: 50%; animation-name: air-rise; }
+.air-embers { width: calc(4px * var(--size)); height: calc(4px * var(--size)); background: currentColor; border-radius: 50%; animation-name: air-rise; }
+.air-stars { width: calc(3px * var(--size)); height: calc(3px * var(--size)); background: currentColor; border-radius: 50%; animation-name: air-twinkle; }
+.air-fireflies { width: calc(6px * var(--size)); height: calc(6px * var(--size)); background: currentColor; border-radius: 50%; box-shadow: 0 0 12px 3px currentColor; animation-name: air-wander; }
+.air-dust { width: calc(5px * var(--size)); height: calc(5px * var(--size)); background: currentColor; border-radius: 50%; animation-name: air-wander; }
+@keyframes air-fall { 0% { transform: translate(0, -120px) rotate(0); opacity: 0; } 15%, 80% { opacity: 0.85; } 100% { transform: translate(var(--sway), 260px) rotate(320deg); opacity: 0; } }
+@keyframes air-rise { 0% { transform: translate(0, 120px); opacity: 0; } 20%, 75% { opacity: 0.8; } 100% { transform: translate(var(--sway), -220px); opacity: 0; } }
+@keyframes air-twinkle { 0%, 100% { opacity: 0.1; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.4); } }
+@keyframes air-wander { 0% { transform: translate(0, 0); opacity: 0; } 30%, 70% { opacity: 0.8; } 100% { transform: translate(calc(var(--sway) * 1.6), -70px); opacity: 0; } }
+
+.breathe { transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite alternate; }
+@keyframes breathe { to { transform: scale(1.006, 1.013); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .air { opacity: 0.5; }
+}
+
+/* ---------- The arcade ---------- */
+
+
+/* The 3D arcade (components/arcade) */
+.arcade { position: relative; isolation: isolate; height: 100svh; min-height: 560px; max-height: 1300px; overflow: hidden; background: #08070a; user-select: none; }
+.arcade-picture img, .arcade-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arcade-canvas { opacity: 0; transition: opacity 700ms ease; touch-action: pan-y; cursor: grab; }
+.arcade-canvas:active { cursor: grabbing; }
+.arcade-canvas canvas { touch-action: pan-y !important; }
+.arcade[data-mode="live"] .arcade-canvas { opacity: 1; }
+/* On the way back the veil hides the change: fading too would show the picture through the room. */
+.arcade[data-back] .arcade-canvas { transition: none; }
+.arcade-words { position: absolute; z-index: 2; pointer-events: none; transition: opacity 300ms ease; }
+.arcade:not([data-place="hall"]) .arcade-words { opacity: 0; }
+.arcade-intro { color: #d9d4de; text-shadow: 0 1px 8px rgb(0 0 0 / 0.7); }
+.arcade-eyebrow { color: #63e6da; font: 700 clamp(13px, 1.8svh, 17px)/1 var(--font-display); letter-spacing: 0.07em; text-transform: uppercase; }
+.arcade-coin { margin-top: 1.6em; color: #a9a3b0; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; }
+.arcade-title { color: #fff0cf; text-shadow: 0 0 5px rgb(255 200 110 / 0.8), 0 0 28px rgb(255 160 70 / 0.55); }
+/* Wide: the title is the lit sign on the wall itself, and the words hang below it. */
+@media (min-aspect-ratio: 21/20) {
+  .arcade-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .arcade-words {
+    /* Without the room, the place of the wall in its picture, which covers the window. */
+    --u: max(100vw, 160svh); --px: calc(50vw - 0.419 * var(--u)); --py: calc(50svh + 0.004 * var(--u)); --pt: calc(50svh - 0.133 * var(--u));
+    left: 0; top: 0; width: min(23vw, 48svh); transform: translate(var(--x, var(--px)), var(--y, var(--py))); }
+  .arcade-intro { font-size: clamp(14px, 2.1svh, 20px); line-height: 1.5; }
+  .arcade-eyebrow { position: absolute; bottom: calc(100% + var(--y, var(--py)) - var(--top, var(--pt))); white-space: nowrap; }
+}
+@media (max-aspect-ratio: 21/20) {
+  .arcade-words { inset: 84px 16px auto; text-align: center; }
+  .arcade-eyebrow { margin-bottom: 10px; }
+  .arcade-coin { display: none; }
+  .arcade-title { font-size: clamp(30px, 9vw, 60px); line-height: 1; }
+  .arcade-intro { margin: 14px auto 0; max-width: 32ch; color: #fff; font-size: 17px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+  /* Here the words lie over bricks and lit wood: the top of the hall goes dark behind them. */
+  .arcade::after {
+    content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 400px; pointer-events: none; transition: opacity 300ms ease;
+    background: linear-gradient(rgb(8 6 10 / 0.94), rgb(8 6 10 / 0.86) 62%, rgb(8 6 10 / 0.45) 82%, transparent);
+  }
+  .arcade:not([data-place="hall"])::after { opacity: 0; }
+}
+.arcade-bar { position: absolute; inset: auto 0 0; z-index: 3; display: grid; gap: 18px; padding: 60px 16px 18px; background: linear-gradient(transparent, rgb(6 4 8 / 0.6)); pointer-events: none; }
+.arcade-info { width: min(100%, 1240px); margin-inline: auto; }
+.arcade-info > div { width: fit-content; padding: 18px 22px 20px; border-radius: 14px; background: rgb(10 7 12 / 0.74); pointer-events: auto; text-shadow: 0 1px 10px #000; animation: arcade-info 380ms 160ms var(--ease-crisp) backwards; }
+@keyframes arcade-info { from { opacity: 0; transform: translateY(12px); } }
+.arcade-nav { display: flex; align-items: center; gap: 8px; max-width: 100%; margin-inline: auto; pointer-events: auto; }
+.arcade-dock { display: flex; gap: 10px; min-width: 0; max-width: min(860px, 70vw); overflow-x: auto; padding: 5px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.arcade-dock li { flex: none; }
+.arcade-dock a { display: block; border-radius: 8px; border: 2px solid transparent; opacity: 0.72; transition: opacity 150ms, border-color 150ms, box-shadow 150ms; }
+.arcade-dock img { display: block; width: 132px; height: 44px; border-radius: 6px; }
+.arcade-dock a:is(:hover, :focus-visible, [aria-current]) { opacity: 1; }
+.arcade-dock a[aria-current] { border-color: var(--glow); box-shadow: 0 0 18px color-mix(in srgb, var(--glow) 55%, transparent); }
+.arcade-step { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.22); background: rgb(12 9 14 / 0.75); color: #fff; transition: opacity 150ms, background 150ms; }
+.arcade-step:hover:not(:disabled) { background: rgb(60 48 60 / 0.9); }
+.arcade-step:disabled { opacity: 0.35; }
+/* The loader: the sign fills with the colours of the floor, lights up, and goes to its place on the wall. */
+.loader { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 30px; pointer-events: none; }
+.loader-sign { position: relative; will-change: transform; }
+.loader-sign > span { display: block; white-space: nowrap; }
+.loader-sign > span + span { position: absolute; inset: 0; }
+/* A box slides in from the left and its letters slide back by as much: they stay in place and get uncovered. Both are
+   transforms, which run apart from the page and keep going when it is busy. They slow down but never stop. */
+.loader-fill { overflow: hidden; animation: loader-box 9s cubic-bezier(0.12, 0.55, 0.45, 1) forwards; }
+.loader-fill > span { display: block; animation: loader-letters 9s cubic-bezier(0.12, 0.55, 0.45, 1) forwards; }
+@keyframes loader-box { from { transform: translateX(-97%); } to { transform: translateX(-8%); } }
+@keyframes loader-letters { from { transform: translateX(97%); } to { transform: translateX(8%); } }
+.loader-on { opacity: 0; }
+.arcade[data-intro^="land"] .loader-on { opacity: 1; animation: loader-on 420ms steps(1) backwards; }
+.arcade[data-intro^="land"] .loader-sign { filter: drop-shadow(0 0 6px rgb(255 200 110 / 0.75)) drop-shadow(0 0 26px rgb(255 160 70 / 0.5)); }
+@keyframes loader-on { 0%, 22%, 48% { opacity: 0; } 12%, 34%, 70% { opacity: 1; } }
+.loader-note { color: #a9a3b0; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; transition: opacity 200ms; }
+.arcade[data-intro^="land"] .loader-note { opacity: 0; }
+@media (min-aspect-ratio: 21/20) {
+  .loader-sign { width: min(54vw, 860px); aspect-ratio: 2210 / 667; }
+  .loader-sign > span { position: absolute; inset: 0; color: transparent; font-size: 0; mask: url("/arcade/sign.webp") center / 100% 100% no-repeat; }
+  .loader-sign > .loader-fill { mask: none; }
+  .loader-fill > span { position: absolute; inset: 0; mask: url("/arcade/sign.webp") center / 100% 100% no-repeat; }
+  .loader-off { background: #2a2529; }
+  .loader-fill > span { background: linear-gradient(100deg, #35c9bd, #7b5cd6 30%, #ff4f7b 58%, #ffb52e); }
+  .loader-on { background: #fff0cf; }
+}
+@media (max-aspect-ratio: 21/20) {
+  .loader-sign { font-size: clamp(30px, 9vw, 60px); line-height: 1; }
+  .loader-off { color: #2f292f; }
+  .loader-fill > span { background: linear-gradient(100deg, #35c9bd, #7b5cd6 30%, #ff4f7b 58%, #ffb52e); background-clip: text; color: transparent; }
+  .loader-on { color: #fff0cf; }
+}
+.arcade-words > p, .arcade-bar, .arcade::after { transition: opacity 500ms ease; }
+.arcade:not([data-intro="done"]) :is(.arcade-words > p, .arcade-bar:not(:focus-within)) { opacity: 0; }
+/* The title takes over from the loader at once, in the very same place. */
+.arcade:not([data-intro="done"]) .arcade-title { visibility: hidden; }
+.arcade[data-intro="loading"]::after { opacity: 0; }
+.arcade[data-intro="loading"] .arcade-canvas { opacity: 0 !important; }
+.arcade[data-intro^="land"] .arcade-canvas { transition: opacity 1200ms ease-in; }
+@media (prefers-reduced-motion: reduce) { .loader-fill, .loader-fill > span { animation-duration: 9s !important; animation-iteration-count: 1 !important; } }
+.arcade-veil { position: absolute; inset: 0; z-index: 10; background: #050306; opacity: 0; pointer-events: none; transition: opacity 500ms ease-out; }
+.arcade[data-place="enter"] .arcade-veil { opacity: 1; transition: opacity 380ms 450ms ease-in; }
+@media (max-width: 640px) {
+  .arcade-dock { max-width: none; flex: 1; }
+  .arcade-dock img { width: 105px; height: 35px; }
+  .arcade-nav { width: 100%; gap: 6px; }
+}
