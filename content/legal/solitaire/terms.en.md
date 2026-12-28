@@ -1,7 +1,6 @@
 ---
 title: Terms of Use
-updated: 2026-12-27
-draft: true
+updated: 2026-12-28
 ---
 
 ## 1. Purpose
@@ -10,7 +9,9 @@ These terms govern the use of the game **Solitaire**, published by 7omTech Studi
 
 ## 2. The game
 
-Solitaire is a single-player card game. It is free, needs no account and offers no real-money gambling or prizes. The current version contains no purchases. If purchases are added, their price and conditions will be shown before you pay, and these terms will be updated first.
+Solitaire is a single-player card game. It is free, needs no account and offers no real-money gambling or prizes. Every game mode is free.
+
+Themes, which only change how the cards and table look, can be bought once through Google Play or the App Store. The price is shown before you pay, and the store handles the payment. A purchase can be restored on another device using the same store account. Refund requests are made to the store, without affecting the rights the law gives you.
 
 ## 3. Licence
 

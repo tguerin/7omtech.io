@@ -1,7 +1,6 @@
 ---
 title: Conditions générales d'utilisation
-updated: 2026-12-27
-draft: true
+updated: 2026-12-28
 ---
 
 ## 1. Objet
@@ -10,7 +9,9 @@ Les présentes conditions encadrent l'utilisation du jeu **Solitaire**, édité 
 
 ## 2. Le jeu
 
-Solitaire est un jeu de cartes à un joueur. Il est gratuit, ne demande pas de compte et ne propose ni jeu d'argent réel ni gain. La version actuelle ne contient aucun achat. Si des achats sont ajoutés, leur prix et leurs conditions seront affichés avant le paiement, et ces conditions seront mises à jour au préalable.
+Solitaire est un jeu de cartes à un joueur. Il est gratuit, ne demande pas de compte et ne propose ni jeu d'argent réel ni gain. Tous les modes de jeu sont gratuits.
+
+Des thèmes, qui changent uniquement l'apparence des cartes et de la table, peuvent être achetés une seule fois sur Google Play ou l'App Store. Le prix est affiché avant le paiement, qui est géré par le magasin. Un achat peut être restauré sur un autre appareil avec le même compte du magasin. Les demandes de remboursement se font auprès du magasin, sans limiter les droits que la loi vous accorde.
 
 ## 3. Licence
 
