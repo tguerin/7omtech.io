@@ -1,7 +1,6 @@
 ---
 title: Supprimer votre compte
-updated: 2026-12-27
-draft: true
+updated: 2026-12-29
 ---
 
 Vous pouvez supprimer à tout moment votre compte **Itchy Trigger** (« DÉGAINE! » en français) (7omTech Studio) et ses données.
@@ -18,6 +17,8 @@ Si vous n'avez plus le jeu, écrivez à [contact@7omtech.fr](mailto:contact@7omt
 
 ## Ce qui est supprimé
 
-Votre pseudo, votre code ami, vos amis et joueurs bloqués, vos duels, votre classement, la copie de la progression, vos gemmes et vos apparences. Cette suppression est définitive.
+Votre pseudo, votre code ami, vos amis et joueurs bloqués, vos duels, votre classement, la copie de la progression, vos gemmes et vos apparences. Cette suppression est définitive, et les gemmes achetées sont perdues.
+
+Les reçus d'achat sont conservés sans aucun lien avec vous, pour qu'un même reçu ne serve pas deux fois. Pour les données collectées par Google pour la publicité, voir la [politique de confidentialité](/fr/games/itchy-trigger/privacy/).
 
 Nos hébergeurs peuvent conserver des journaux techniques pendant une durée limitée. La progression enregistrée sur votre téléphone s'efface quand vous désinstallez le jeu.
