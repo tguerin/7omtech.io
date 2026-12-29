@@ -1,6 +1,6 @@
 // Copies the art of the games into public/games, resized for the web.
 // Run again when the art changes:  node scripts/import-game-art.mjs [path to the games repo]
-import { mkdir, rm } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -12,7 +12,7 @@ const add = (from, to, width, { quality = 82, crop } = {}) =>
   jobs.push(async () => {
     const target = path.join(OUT, `${to}.webp`);
     await mkdir(path.dirname(target), { recursive: true });
-    let image = sharp(path.resolve(GAMES, from));
+    let image = sharp(path.join(GAMES, from));
     if (crop) image = image.extract(crop);
     await image.resize({ width, withoutEnlargement: true }).webp({ quality, alphaQuality: 90 }).toFile(target);
   });
@@ -35,15 +35,7 @@ add(`${SO}/logos/title.webp`, "solitaire/title", 900);
 for (const id of ["klondike", "spider", "freecell", "pyramid", "tripeaks", "golf", "yukon", "fortythieves"])
   add(`${SO}/logos/${id}.webp`, `solitaire/modes/${id}`, 480);
 const THEMES = ["sakura", "galaxy", "egypt", "reef", "halloween", "aurora", "dragon", "fairy", "christmas", "deco"];
-// Tables redrawn for the page: lossless pictures in art/solitaire, compressed only once so that dark skies stay smooth.
-const REDRAWN = ["sakura"];
-for (const id of REDRAWN)
-  for (const [shape, width] of [["wide", 2400], ["tall", 1080]])
-    add(path.resolve(`art/solitaire/${id}-${shape}.png`), `solitaire/tables/${id}-${shape}`, width, { quality: 90 });
-for (const id of THEMES.filter((theme) => !REDRAWN.includes(theme))) {
-  add(`${SO}/tables/wide/${id}.webp`, `solitaire/tables/${id}-wide`, 2400, { quality: 78 });
-  add(`${SO}/tables/${id}.webp`, `solitaire/tables/${id}-tall`, 1080, { quality: 78 });
-}
+// The tables are not copied from the game: see finish_tables.py and compress-tables.mjs.
 const EARNED = ["crab", "night", "red", "flamingo", "parrot", "gold", "butterfly", "seahorse", "volcano", "toucan", "crown", "teal", "orange", "purple"];
 for (const id of [...THEMES, ...EARNED]) add(`${SO}/cards/back_${id}.webp`, `solitaire/backs/${id}`, 256, { quality: 88 });
 // One card of a deck picture: columns are ranks, rows are spades, hearts, clubs, diamonds.
@@ -73,6 +65,11 @@ picture("solitaire/share.jpg", async () =>
     .composite([{ input: await sharp(path.join(GAMES, SO, "logos/title.webp")).resize(720).toBuffer() }])
     .jpeg({ quality: 88 }));
 
-await rm(OUT, { recursive: true, force: true });
+const KEPT = path.join(OUT, "solitaire/tables");
+for (const folder of ["itchy-trigger", "solitaire"])
+  for (const entry of await readdir(path.join(OUT, folder)).catch(() => [])) {
+    const old = path.join(OUT, folder, entry);
+    if (old !== KEPT) await rm(old, { recursive: true, force: true });
+  }
 await Promise.all(jobs.map((job) => job()));
 console.log(`${jobs.length} pictures written to ${OUT}`);

@@ -25,7 +25,9 @@ function Hero() {
       <Layer depth={14} className="absolute -inset-5">
         <AnimatePresence initial={false}>
           <motion.picture key={theme.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
+            <source media="(max-width: 767px)" type="image/avif" srcSet={`${ART}/tables/${theme.id}-tall.avif`} />
             <source media="(max-width: 767px)" srcSet={`${ART}/tables/${theme.id}-tall.webp`} />
+            <source type="image/avif" srcSet={`${ART}/tables/${theme.id}-wide.avif`} />
             <img src={`${ART}/tables/${theme.id}-wide.webp`} alt="" className="size-full object-cover object-bottom" />
           </motion.picture>
         </AnimatePresence>
