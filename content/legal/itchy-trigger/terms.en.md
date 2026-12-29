@@ -1,7 +1,6 @@
 ---
 title: Terms of Use
-updated: 2026-12-27
-draft: true
+updated: 2026-12-29
 ---
 
 ## 1. Purpose
@@ -33,7 +32,11 @@ Online, some opponents and profiles are controlled by the computer.
 
 ## 6. Virtual items
 
-Gold, gems, revolvers, outfits and other items only exist in the game. They have no monetary value and cannot be exchanged or refunded for money. The current version contains no purchases. If purchases are added, their price and conditions will be shown before you pay, and these terms will be updated first.
+Gold, gems, revolvers, outfits and other items only exist in the game. They have no monetary value and cannot be exchanged for money.
+
+Gems can be earned by playing and by watching optional videos. Where they are offered, gem packs can also be bought through the App Store or Google Play. The price is shown before you pay, and the store handles the payment. The gems are added to your account as soon as the purchase is confirmed. They only buy looks, which give no advantage in a duel. Refund requests are made to the store where you bought the pack; this does not limit the rights that the law gives you. Deleting your account also deletes your remaining gems.
+
+The game contains ads. Buying any gem pack removes the ads between duels; the videos that give gems remain, and are optional.
 
 ## 7. Licence and intellectual property
 
@@ -41,7 +44,7 @@ You receive a personal, non-exclusive, non-transferable licence to play the game
 
 ## 8. Availability
 
-The game is in testing and provided as is. Online play may be interrupted, changed or stopped. Balance, items and rankings may change between versions.
+Online play may be interrupted, changed or stopped. Balance, items and rankings may change between versions.
 
 ## 9. Liability
 

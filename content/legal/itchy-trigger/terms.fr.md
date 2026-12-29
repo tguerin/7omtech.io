@@ -1,7 +1,6 @@
 ---
 title: Conditions générales d'utilisation
-updated: 2026-12-27
-draft: true
+updated: 2026-12-29
 ---
 
 ## 1. Objet
@@ -33,7 +32,11 @@ En ligne, certains adversaires et profils sont contrôlés par l'ordinateur.
 
 ## 6. Objets virtuels
 
-L'or, les gemmes, les revolvers, les tenues et les autres objets n'existent que dans le jeu. Ils n'ont pas de valeur monétaire et ne peuvent être ni échangés ni remboursés contre de l'argent. La version actuelle ne contient aucun achat. Si des achats sont ajoutés, leur prix et leurs conditions seront affichés avant le paiement, et ces conditions seront mises à jour au préalable.
+L'or, les gemmes, les revolvers, les tenues et les autres objets n'existent que dans le jeu. Ils n'ont pas de valeur monétaire et ne peuvent pas être échangés contre de l'argent.
+
+Les gemmes se gagnent en jouant et en regardant des vidéos facultatives. Là où ils sont proposés, des packs de gemmes peuvent aussi être achetés sur l'App Store ou Google Play. Le prix est affiché avant le paiement, géré par la boutique d'applications. Les gemmes sont ajoutées à votre compte dès que l'achat est confirmé. Elles n'achètent que des apparences, qui ne donnent aucun avantage en duel. Les demandes de remboursement se font auprès de la boutique où le pack a été acheté ; cela ne limite pas les droits que la loi vous accorde. Supprimer votre compte supprime aussi les gemmes restantes.
+
+Le jeu contient des publicités. L'achat d'un pack de gemmes supprime les publicités entre les duels ; les vidéos qui donnent des gemmes restent, et sont facultatives.
 
 ## 7. Licence et propriété intellectuelle
 
@@ -41,7 +44,7 @@ Vous recevez une licence personnelle, non exclusive et non transférable, pour u
 
 ## 8. Disponibilité
 
-Le jeu est en phase de test et fourni en l'état. Le jeu en ligne peut être interrompu, modifié ou arrêté. L'équilibrage, les objets et les classements peuvent changer d'une version à l'autre.
+Le jeu en ligne peut être interrompu, modifié ou arrêté. L'équilibrage, les objets et les classements peuvent changer d'une version à l'autre.
 
 ## 9. Responsabilité
 

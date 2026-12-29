@@ -1,7 +1,6 @@
 ---
 title: Delete Your Account
-updated: 2026-12-27
-draft: true
+updated: 2026-12-29
 ---
 
 You can delete your **Itchy Trigger** account (7omTech Studio) and its data at any time.
@@ -18,6 +17,8 @@ If you no longer have the game, write to [contact@7omtech.fr](mailto:contact@7om
 
 ## What is deleted
 
-Your nickname, friend code, friends and blocked players, duels, ranking, the copy of your progress, your gems and your looks. This cannot be undone.
+Your nickname, friend code, friends and blocked players, duels, ranking, the copy of your progress, your gems and your looks. This cannot be undone, and gems you bought are lost.
+
+Purchase receipts are kept without any link to you, so that the same receipt cannot be used twice. For data collected by Google for ads, see the [privacy policy](/games/itchy-trigger/privacy/).
 
 Our hosts may keep technical logs for a limited time. Progress stored on your phone is erased when you uninstall the game.
