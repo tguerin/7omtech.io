@@ -28,6 +28,7 @@ Redirects are in `netlify.toml`, so they do not work with `npm run dev`. Game UR
 - **Store link**: fill in `links` in `src/data/games.ts`; "coming soon" becomes a button.
 - **Legal text**: `content/legal/<game>/`. Remove `draft: true` to hide the banner and allow indexing.
 - **Game art**: `node scripts/import-game-art.mjs ../games` copies it again from the games repo to `public/games/`, resized for the web. What each world shows is in `src/data/worlds.ts`.
+- **Solitaire scenery**: `scripts/finish_tables.py`, then `scripts/compress-tables.mjs` (AVIF, WebP as a fallback). Usage is at the top of both files.
 - **Game films and screens**: `scripts/record-games.sh ../games` runs the real games on a temporary copy and writes `public/captures/`. Needs godot and ffmpeg.
 - **Sharpness**: the art is made for phones (1080 px wide). Show it at half its width in pixels at most, or blur it as a backdrop.
 - **Resume, projects, contact details**: `src/data/`.
