@@ -29,11 +29,11 @@ export const games: Record<GameSlug, Game> = {
     tagline: "The classics, dealt with care.",
     description:
       "Eight solitaires on tables you want to sit at: under the cherry blossoms, among the stars, or at the bottom of the reef.",
-    status: "In Testing",
+    status: "On Google Play",
     badges: ["Android / iOS"],
     poster: "/captures/solitaire/klondike.webp",
     themeColor: "#04231a",
-    links: { playStore: null, appStore: null },
+    links: { playStore: "https://play.google.com/store/apps/details?id=com.studio7om.solitaire", appStore: null },
     features: [
       { title: "Undo without guilt", text: "Undo is unlimited and free. Try a line, change your mind, try another." },
       { title: "A daily challenge", text: "One new deal a day, picked from deals with a known solution." },
@@ -44,7 +44,7 @@ export const games: Record<GameSlug, Game> = {
     ],
     legal: ["terms", "privacy"],
     faq: [
-      { question: "When does it come out?", answer: "There is no date yet. The game is being tested on phones, tablets and foldables. It will be available on Android and iOS." },
+      { question: "Where can I get it?", answer: "On Google Play, for Android phones, tablets and foldables. The iPhone and iPad version is coming soon to the App Store." },
       { question: "Can I lose my progress?", answer: "Progress is stored on your device. Uninstalling the game erases it unless your phone's backup is turned on." },
     ],
   },
