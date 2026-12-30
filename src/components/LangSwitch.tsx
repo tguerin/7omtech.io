@@ -6,7 +6,7 @@ import type { Lang } from "@/data/types";
 const LANGS: { id: Lang; name: string }[] = [{ id: "en", name: "English" }, { id: "fr", name: "Français" }];
 
 /**
- * EN / FR, on the pages of the studio. Netlify sends French browsers to /fr (scripts/finish-french.mjs); the nf_lang
+ * EN / FR, on the pages of the studio. Netlify sends French browsers to /fr (netlify/edge-functions/language.js); the nf_lang
  * cookie is how it knows that the visitor chose otherwise. Plain links: the page has to be asked for again.
  */
 export function LangSwitch({ lang, className = "" }: { lang: Lang; className?: string }) {

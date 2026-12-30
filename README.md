@@ -14,7 +14,7 @@ Portfolio, devlog and game pages. Next.js (App Router), Tailwind CSS, Framer Mot
 | `/` | About Thomas, the classic site (WORK) |
 | `/studio/` | The arcade, one cabinet per game (PLAY). `/games` redirects here |
 | `/games/<game>/` | Product page of a game, without the navigation of the site. Store links and `#support` |
-| `/fr/studio/` | The arcade in French. Browsers in French are sent there, and to the French game pages, unless the visitor chose English with the switch (cookie `nf_lang`). The rest of the site is in English |
+| `/fr/studio/` | The arcade in French. Browsers in French are sent there, and to the French game pages, unless the visitor chose English with the switch (cookie `nf_lang`, `netlify/edge-functions/language.js`). The rest of the site is in English |
 | `/fr/games/<game>/` | The same in French. Itchy Trigger is called DÉGAINE! there |
 | `/games/<game>/terms/`, `privacy/`, `delete-account/` | Legal pages in English, to give to the stores |
 | `/fr/games/<game>/terms/`... | The same in French. `/games/<game>/cgu` redirects here |
