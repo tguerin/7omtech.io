@@ -86,7 +86,7 @@ export function Cabinet({ spot, still, onEnter }: CabinetProps) {
   const { game, look } = spot;
   const [hovered, setHovered] = useState(false);
   useCursor(hovered && !!onEnter);
-  const [marquee, side, panel] = useTexture(artwork(game.slug), srgb) as [Texture, Texture, Texture];
+  const [marquee, side, panel] = useTexture(artwork(game.slug, spot.lang), srgb) as [Texture, Texture, Texture];
   const plaque = usePlaque(game.status);
   const { front, lip, panel: deck, screen, speakers, marquee: top } = FACES;
 

@@ -34,10 +34,10 @@ export default function HomePage() {
           {site.available && <p className="mt-5 text-muted">Available for freelance work.</p>}
         </div>
         {/* Two machines of the arcade that ended up in the office. */}
-        <Link href="/studio/" className="group mx-auto block rounded-2xl" aria-label="Step into the arcade: my own games">
+        <a href="/studio/" className="group mx-auto block rounded-2xl" aria-label="Step into the arcade: my own games">
           <img src="/arcade/pair.webp" alt="" loading="lazy" width={1100} height={964} className="h-auto w-[min(88vw,500px)] transition-transform duration-300 group-hover:-translate-y-1.5" />
           <span className="mt-4 flex items-center justify-center gap-2 font-display font-semibold">I also make games. Come and see <ArrowRight aria-hidden size={16} /></span>
-        </Link>
+        </a>
       </section>
 
       <section id="projects" className="mt-28"><WorkSection /></section>

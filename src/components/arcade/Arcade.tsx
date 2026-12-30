@@ -4,12 +4,18 @@ import { ArrowLeft, ArrowRight, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { gameList } from "@/data/games";
+import { gamePath } from "@/data/games";
+import type { Lang } from "@/data/types";
 import { Loader, type Intro } from "./Loader";
 import { room } from "./ArcadeHost";
 import { fetchRoom } from "./fetchRoom";
-import { looks, PAIR_PITCH, placeCabinets } from "./layout";
+import { looks, marquee, PAIR_PITCH, placeCabinets } from "./layout";
 import type { Place } from "./Walker";
+
+const COPY = {
+  en: { room: "The arcade", eyebrow: "Indie arcade portfolio", coin: "Click to play", insert: "Insert coin", enter: "Enter", games: "Games", previous: "Previous machine", next: "Next machine", hall: "See the whole hall", loading: "Switching on the machines" },
+  fr: { room: "La salle d'arcade", eyebrow: "La salle d'un indépendant", coin: "Cliquez pour jouer", insert: "Insérez une pièce", enter: "Jouer à", games: "Jeux", previous: "Machine précédente", next: "Machine suivante", hall: "Voir toute la salle", loading: "On allume les machines" },
+};
 
 const DIVE = 850;
 /** After this long the loader gives way to a picture of the room, which still replaces it when it comes. */
@@ -41,9 +47,10 @@ function hasWebGL() {
  * The arcade hall. The 3D room appears behind the loader. Without WebGL, or when it takes too long, a picture of the
  * room takes its place. The names of the games below are plain links, so everything can be reached without the room.
  */
-export function Arcade({ words }: { words: string }) {
+export function Arcade({ words, lang }: { words: string; lang: Lang }) {
+  const copy = COPY[lang];
   const router = useRouter();
-  const [spots, setSpots] = useState(() => placeCabinets());
+  const [spots, setSpots] = useState(() => placeCabinets(lang));
   const [mode, setMode] = useState<"loading" | "picture" | "live">(() => (room.isReady() ? "live" : "loading"));
   const [place, setPlace] = useState<Place>(() => {
     const index = doorBehind();
@@ -73,10 +80,10 @@ export function Arcade({ words }: { words: string }) {
   useEffect(() => {
     if (process.env.NODE_ENV === "development") {
       const query = new URLSearchParams(location.search), copies = Number(query.get("copies"));
-      if (copies > 1) setSpots(placeCabinets(copies));
+      if (copies > 1) setSpots(placeCabinets(lang, copies));
       if (query.has("portrait")) {
         setPortrait(true);
-        setSpots(placeCabinets().slice(0, 2));
+        setSpots(placeCabinets(lang).slice(0, 2));
       }
     }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -104,7 +111,7 @@ export function Arcade({ words }: { words: string }) {
     if (!room.isReady()) {
       if (hasWebGL()) {
         setBuilds(true);
-        fetchRoom(setProgress);
+        fetchRoom(lang, setProgress);
         patience = setTimeout(() => !room.isReady() && settle(), PATIENCE);
       } else settle();
     }
@@ -116,7 +123,7 @@ export function Arcade({ words }: { words: string }) {
       motion.removeEventListener("change", follow);
       observer.disconnect();
     };
-  }, []);
+  }, [lang]);
 
   // The room itself is drawn by ArcadeHost, and stays built when this page closes.
   const shows = builds;
@@ -132,13 +139,13 @@ export function Arcade({ words }: { words: string }) {
 
   /** Dives into the screen, then opens the page of the game. */
   const enter = useCallback((index: number) => {
-    const href = `/games/${spots[index]!.game.slug}/`;
+    const href = gamePath(lang, spots[index]!.game.slug);
     door = index;
     if (still) return router.push(href);
     router.prefetch(href);
     setPlace({ kind: "enter", index });
     setTimeout(() => router.push(href), DIVE);
-  }, [router, spots, still]);
+  }, [router, spots, still, lang]);
 
   const step = useCallback((by: number) => {
     // From the hall, the first step leads to the machine closest to the visitor.
@@ -194,7 +201,7 @@ export function Arcade({ words }: { words: string }) {
 
   const shown = at === null ? null : spots[at]!.game;
   return (
-    <section ref={section} className="arcade" data-place={place.kind} data-mode={mode} data-intro={intro} data-back={back || undefined} aria-label="The arcade">
+    <section ref={section} className="arcade" data-place={place.kind} data-mode={mode} data-intro={intro} data-back={back || undefined} aria-label={copy.room}>
       {mode === "picture" && <Picture />}
       <noscript>
         <style>{".loader { display: none } .arcade[data-intro] :is(p, h1, .arcade-bar) { opacity: 1 !important; visibility: visible !important }"}</style>
@@ -214,10 +221,10 @@ export function Arcade({ words }: { words: string }) {
       )}
 
       <div ref={caption} className="arcade-words">
-        <p className="arcade-eyebrow">Indie arcade portfolio</p>
+        <p className="arcade-eyebrow">{copy.eyebrow}</p>
         <h1 className="arcade-title wide">7omTech Studio</h1>
         <p className="arcade-intro">{words}</p>
-        <p className="arcade-coin">Click to play <span aria-hidden>•</span> Insert coin</p>
+        <p className="arcade-coin">{copy.coin} <span aria-hidden>•</span> {copy.insert}</p>
       </div>
 
       <div className="arcade-bar">
@@ -226,26 +233,26 @@ export function Arcade({ words }: { words: string }) {
             <div key={shown.slug}>
               <p className="wide text-2xl sm:text-3xl">{shown.name}</p>
               <p className="mt-1 text-ink/85">{shown.tagline}</p>
-              <button type="button" className="btn btn-primary mt-4" onClick={() => enter(at!)}>Enter {shown.name}</button>
+              <button type="button" className="btn btn-primary mt-4" onClick={() => enter(at!)}>{copy.enter} {shown.name}</button>
             </div>
           )}
         </div>
-        <nav aria-label="Games" className="arcade-nav">
-          <button type="button" className="arcade-step" aria-label="Previous machine" onClick={() => step(-1)} disabled={!live}><ArrowLeft aria-hidden size={18} /></button>
+        <nav aria-label={copy.games} className="arcade-nav">
+          <button type="button" className="arcade-step" aria-label={copy.previous} onClick={() => step(-1)} disabled={!live}><ArrowLeft aria-hidden size={18} /></button>
           <ul ref={dock} className="arcade-dock">
             {spots.map(({ key, game }, i) => (
               <li key={key}>
-                <Link href={`/games/${game.slug}/`} aria-label={`${game.name}. ${game.tagline}`} aria-current={at === i ? "true" : undefined} onClick={(event) => pick(event, i)} style={{ "--glow": looks[game.slug].glow } as React.CSSProperties}>
-                  <img src={`/arcade/${game.slug}/marquee.webp`} alt="" width={132} height={44} draggable={false} />
+                <Link href={gamePath(lang, game.slug)} aria-label={`${game.name}. ${game.tagline}`} aria-current={at === i ? "true" : undefined} onClick={(event) => pick(event, i)} style={{ "--glow": looks[game.slug].glow } as React.CSSProperties}>
+                  <img src={marquee(game.slug, lang)} alt="" width={132} height={44} draggable={false} />
                 </Link>
               </li>
             ))}
           </ul>
-          <button type="button" className="arcade-step" aria-label="Next machine" onClick={() => step(1)} disabled={!live}><ArrowRight aria-hidden size={18} /></button>
-          <button type="button" className="arcade-step" aria-label="See the whole hall" onClick={() => goTo(null)} disabled={!live || at === null}><LayoutGrid aria-hidden size={18} /></button>
+          <button type="button" className="arcade-step" aria-label={copy.next} onClick={() => step(1)} disabled={!live}><ArrowRight aria-hidden size={18} /></button>
+          <button type="button" className="arcade-step" aria-label={copy.hall} onClick={() => goTo(null)} disabled={!live || at === null}><LayoutGrid aria-hidden size={18} /></button>
         </nav>
       </div>
-      {intro !== "done" && <Loader progress={progress} ready={live} still={still} words={caption} onChange={setIntro} />}
+      {intro !== "done" && <Loader progress={progress} ready={live} still={still} note={copy.loading} words={caption} onChange={setIntro} />}
       <div aria-hidden className="arcade-veil" />
     </section>
   );

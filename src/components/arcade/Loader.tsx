@@ -15,13 +15,14 @@ interface LoaderProps {
   /** The room is drawn and can be shown. */
   ready: boolean;
   still: boolean;
+  note: string;
   /** The block of words of the page: its title, or the place of the sign on the wall, is where this one lands. */
   words: RefObject<HTMLElement | null>;
   onChange: (intro: Intro) => void;
 }
 
 /** The name of the studio, dark at first, that fills with colour while the room loads. */
-export function Loader({ progress, ready, still, words, onChange }: LoaderProps) {
+export function Loader({ progress, ready, still, note, words, onChange }: LoaderProps) {
   const sign = useRef<HTMLDivElement>(null);
   const colour = useRef<HTMLSpanElement>(null);
 
@@ -87,7 +88,7 @@ export function Loader({ progress, ready, still, words, onChange }: LoaderProps)
         <span ref={colour} className="loader-fill"><span>7omTech Studio</span></span>
         <span className="loader-on">7omTech Studio</span>
       </div>
-      <p className="loader-note">Switching on the machines</p>
+      <p className="loader-note">{note}</p>
     </div>
   );
 }

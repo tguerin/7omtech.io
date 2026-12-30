@@ -27,6 +27,7 @@
     "buttons": ["#e8e6df", "#e8e6df", "#d8291f", "#d8291f", "#d8291f", "#d8291f", "#d8291f", "#d8291f"],
     "screen": { "top": 0.15, "height": 0.535 },
     "panel": ["#6b2f1a", "#3a170c"],
+    "french": "/games/itchy-trigger/logo-fr.webp",
     "marquee": { "colors": ["#ffd98a", "#e8792b", "#7c2a12"], "line": "#ffce7a", "logo": "/games/itchy-trigger/logo.webp", "logoWidth": 0.36, "suits": false },
     "side": {
       "colors": ["#c9682f", "#3a150a"],

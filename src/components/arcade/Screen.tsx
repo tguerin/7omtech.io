@@ -2,6 +2,7 @@ import { useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { MathUtils, PlaneGeometry, SRGBColorSpace, ShaderMaterial, Vector2, VideoTexture } from "three";
+import { capture } from "@/data/games";
 import { TUBE } from "./cabinetShape";
 import type { Spot } from "./layout";
 
@@ -40,6 +41,7 @@ interface ScreenProps {
 
 export function Screen({ spot, still }: ScreenProps) {
   const { slug, poster: picture } = spot.game;
+  const { lang } = spot;
   const poster = useTexture(picture);
   const film = useRef<{ video: HTMLVideoElement; texture: VideoTexture } | null>(null);
   const camera = useThree((state) => state.camera);
@@ -54,7 +56,7 @@ export function Screen({ spot, still }: ScreenProps) {
   useEffect(() => {
     if (still) return;
     const video = document.createElement("video");
-    Object.assign(video, { src: `/captures/${slug}/play.mp4`, muted: true, loop: true, playsInline: true, preload: "none" });
+    Object.assign(video, { src: capture(lang, `/captures/${slug}/play.mp4`), muted: true, loop: true, playsInline: true, preload: "none" });
     const texture = new VideoTexture(video);
     texture.colorSpace = SRGBColorSpace;
     // The picture stays until the first frame of the film is there. Refused autoplay leaves it too.
@@ -71,7 +73,7 @@ export function Screen({ spot, still }: ScreenProps) {
       video.load();
       texture.dispose();
     };
-  }, [slug, still, material]);
+  }, [slug, lang, still, material]);
 
   // Nothing is drawn any more, so useFrame cannot stop the film.
   useEffect(() => {

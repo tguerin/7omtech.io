@@ -31,7 +31,7 @@ const SUITS = {
 };
 const suit = (name, x, y, scale, color, line) => `<path d="${SUITS[name]}" transform="translate(${x} ${y}) scale(${scale})" fill="${color}" stroke="${line}" stroke-width="3"/>`;
 
-async function marquee(slug, { colors, line, logo, logoWidth, suits }) {
+async function marquee(slug, { colors, line, logo, logoWidth, suits }, name = "marquee") {
   const W = 1536, H = 512;
   const rays = Array.from({ length: 28 }, (_, i) => {
     const a = (i / 28) * Math.PI * 2, b = a + Math.PI / 34;
@@ -43,10 +43,10 @@ async function marquee(slug, { colors, line, logo, logoWidth, suits }) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="${colors[0]}"/><stop offset=".5" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[2]}"/></radialGradient></defs>
     <rect width="${W}" height="${H}" fill="url(#g)"/>${rays}
     <rect x="30" y="30" width="${W - 60}" height="${H - 60}" rx="26" fill="none" stroke="${line}" stroke-width="7"/><rect x="48" y="48" width="${W - 96}" height="${H - 96}" rx="16" fill="none" stroke="${line}" stroke-width="2.5"/>${corners}</svg>`;
-  await (await compose(W, H, svg, [at(await picture(logo, W * logoWidth), W / 2, H / 2)])).webp({ quality: 88 }).toFile(path.join(OUT, slug, "marquee.webp"));
+  await (await compose(W, H, svg, [at(await picture(logo, W * logoWidth), W / 2, H / 2)])).webp({ quality: 88 }).toFile(path.join(OUT, slug, `${name}.webp`));
 }
 
-async function side(slug, { colors, line, background, pictures }) {
+async function side(slug, { colors, line, background, pictures }, name = "side") {
   const W = 880, H = 2080;
   const layers = [];
   if (background) {
@@ -57,7 +57,7 @@ async function side(slug, { colors, line, background, pictures }) {
   for (const { src, x, y, width, rotate } of pictures) layers.push(at(await picture(src, W * width, rotate), W * x, H * y));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x2=".3" y2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>
     ${Array.from({ length: 9 }, (_, i) => `<path d="M-100 ${1500 + i * 70}Q400 ${1200 + i * 90} 1000 ${1520 + i * 60}" fill="none" stroke="${line}" stroke-width="${i % 3 ? 3 : 9}" opacity=".35"/>`).join("")}</svg>`;
-  await (await compose(W, H, svg, layers)).flatten({ background: colors[1] }).webp({ quality: 86 }).toFile(path.join(OUT, slug, "side.webp"));
+  await (await compose(W, H, svg, layers)).flatten({ background: colors[1] }).webp({ quality: 86 }).toFile(path.join(OUT, slug, `${name}.webp`));
 }
 
 async function panel(slug, colors, line) {
@@ -125,6 +125,12 @@ await Promise.all([
   ...Object.entries(cabinets).map(async ([slug, cabinet]) => {
     await mkdir(path.join(OUT, slug), { recursive: true });
     await Promise.all([marquee(slug, cabinet.marquee), side(slug, cabinet.side), panel(slug, cabinet.panel, cabinet.marquee.line)]);
+    // A game with another name in French has its machine printed twice: "french" is that logo.
+    if (cabinet.french) {
+      const { logo } = cabinet.marquee;
+      const pictures = cabinet.side.pictures.map((item) => (item.src === logo ? { ...item, src: cabinet.french } : item));
+      await Promise.all([marquee(slug, { ...cabinet.marquee, logo: cabinet.french }, "marquee-fr"), side(slug, { ...cabinet.side, pictures }, "side-fr")]);
+    }
   }),
   floor(),
   process.argv[2] === "materials" && materials(),

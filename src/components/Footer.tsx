@@ -1,6 +1,7 @@
 import { Mail, Rss } from "lucide-react";
 import Link from "next/link";
 import { mailto, site } from "@/data/site";
+import type { Lang } from "@/data/types";
 import { BrandIcon, type Brand } from "./BrandIcons";
 import { CopyEmailButton } from "./CopyEmailButton";
 
@@ -14,13 +15,14 @@ const socials: { brand: Brand; label: string; href: string | null }[] = [
 const iconLink = "grid size-11 place-items-center text-muted transition-colors duration-150 hover:text-accent";
 const textLink = "inline-flex min-h-11 items-center text-[15px] text-muted transition-colors duration-150 hover:text-ink";
 
-export function SmallFooter() {
+/** The devlogs and the legal notice of the site only exist in English. */
+export function SmallFooter({ lang = "en" }: { lang?: Lang }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-6 border-t border-line py-3">
       <div className="flex flex-wrap gap-x-6">
         <span className="inline-flex min-h-11 items-center text-[15px]">© {new Date().getFullYear()} {site.studio}</span>
-        <Link className={textLink} href="/devlogs/">Devlogs</Link>
-        <Link className={textLink} href="/legal/">Legal Notice</Link>
+        <Link className={textLink} href="/devlogs/" hrefLang="en">{lang === "fr" ? "Devlogs (en anglais)" : "Devlogs"}</Link>
+        <Link className={textLink} href="/legal/" hrefLang="en">{lang === "fr" ? "Mentions légales (en anglais)" : "Legal Notice"}</Link>
       </div>
       <div className="-mx-3 flex">
         {socials.map(({ brand, label, href }) =>
@@ -28,7 +30,7 @@ export function SmallFooter() {
             <a key={brand} href={href} aria-label={label} target="_blank" rel="me noopener" className={iconLink}><BrandIcon brand={brand} /></a>
           ) : null,
         )}
-        <a href="/feed.xml" aria-label="RSS feed" className={iconLink}><Rss size={18} /></a>
+        <a href="/feed.xml" aria-label={lang === "fr" ? "Flux RSS" : "RSS feed"} className={iconLink}><Rss size={18} /></a>
       </div>
     </div>
   );
