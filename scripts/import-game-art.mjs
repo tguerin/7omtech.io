@@ -20,6 +20,7 @@ const add = (from, to, width, { quality = 82, crop } = {}) =>
 // --- Itchy Trigger ---
 const IT = "itchy_trigger/assets/art";
 add(`${IT}/en/logo.png`, "itchy-trigger/logo", 1097);
+add(`${IT}/logo.png`, "itchy-trigger/logo-fr", 1097);
 add(`${IT}/street_back.webp`, "itchy-trigger/street-back", 1080);
 add(`${IT}/wood.png`, "itchy-trigger/wood", 1080);
 for (const id of ["billy", "sheriff", "prospector", "casco", "huntress", "lady", "doc", "ronin", "undertaker", "automaton"]) {
@@ -34,6 +35,7 @@ const SO = "solitaire/assets";
 add(`${SO}/logos/title.webp`, "solitaire/title", 900);
 for (const id of ["klondike", "spider", "freecell", "pyramid", "tripeaks", "golf", "yukon", "fortythieves"])
   add(`${SO}/logos/${id}.webp`, `solitaire/modes/${id}`, 480);
+for (const id of ["pyramid", "fortythieves"]) add(`${SO}/logos/${id}_fr.webp`, `solitaire/modes/${id}-fr`, 480);
 const THEMES = ["sakura", "galaxy", "egypt", "reef", "halloween", "aurora", "dragon", "fairy", "christmas", "deco"];
 // The tables are not copied from the game: see finish_tables.py and compress-tables.mjs.
 const EARNED = ["crab", "night", "red", "flamingo", "parrot", "gold", "butterfly", "seahorse", "volcano", "toucan", "crown", "teal", "orange", "purple"];
@@ -58,7 +60,8 @@ const picture = (to, make) => jobs.push(async () => {
 });
 for (const [folder, slug] of [["itchy_trigger", "itchy-trigger"], ["solitaire", "solitaire"]])
   picture(`${slug}/icon.png`, () => sharp(path.join(GAMES, folder, "assets/icon.png")).resize(192));
-picture("itchy-trigger/share.jpg", () => sharp(path.join(GAMES, "itchy_trigger/fastlane/metadata/android/en-US/images/featureGraphic.png")).jpeg({ quality: 88 }));
+for (const [locale, name] of [["en-US", "share"], ["fr-FR", "share-fr"]])
+  picture(`itchy-trigger/${name}.jpg`, () => sharp(path.join(GAMES, `itchy_trigger/fastlane/metadata/android/${locale}/images/featureGraphic.png`)).jpeg({ quality: 88 }));
 picture("solitaire/share.jpg", async () =>
   sharp(path.join(GAMES, SO, "tables/wide/sakura.webp"))
     .resize(1200, 630, { position: "bottom" })

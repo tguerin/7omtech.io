@@ -6,7 +6,7 @@ import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react
 import { ToneMappingMode } from "postprocessing";
 import { Suspense, useEffect, useState, type RefObject } from "react";
 import { NeutralToneMapping } from "three";
-import { gameList } from "@/data/games";
+import { gameIn, gameList } from "@/data/games";
 import { Cabinet } from "./Cabinet";
 import { artwork, BACK, type Spot } from "./layout";
 import { preloadSurfaces } from "./materials";
@@ -16,9 +16,11 @@ import { FOV, Walker, type Place } from "./Walker";
 preloadSurfaces();
 useTexture.preload("/arcade/floor.webp");
 useTexture.preload("/arcade/sign.webp");
-gameList.forEach(({ slug, poster }) => {
-  useTexture.preload(artwork(slug));
-  useTexture.preload(poster);
+// The module loads with the page, whose address gives the language.
+const lang = window.location.pathname.startsWith("/fr/") ? "fr" : "en";
+gameList.forEach(({ slug }) => {
+  useTexture.preload(artwork(slug, lang));
+  useTexture.preload(gameIn(slug, lang).poster);
 });
 
 function Ready({ onReady }: { onReady: () => void }) {

@@ -1,11 +1,13 @@
 #!/bin/bash
 # Films the real games and photographs their screens, into public/captures.
 # Works on a temporary copy: the games repo and its saves are never touched.
-# Usage: scripts/record-games.sh [path to the games repo]      needs godot, ffmpeg and node
+# Usage: scripts/record-games.sh [path to the games repo] [en|fr]      French goes to public/captures/fr. Needs godot, ffmpeg and node
 set -euo pipefail
 cd "$(dirname "$0")/.."
 games="$(cd "${1:-../games}" && pwd)"
+lang="${2:-en}"
 out="$PWD/public/captures"
+[ "$lang" = en ] || out="$out/$lang"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$out/itchy-trigger" "$out/solitaire" "$work"/{it,it2,so,so-play}
@@ -19,14 +21,17 @@ for game in itchy_trigger solitaire; do
 window\/size\/borderless=true/' "$work/$game/project.godot"
   printf '\n[editor]\n\nmovie_writer/mjpeg_quality=0.95\n' >> "$work/$game/project.godot"
 done
-# The solved deal of the tests, in English and on the Cherry Blossom table.
-perl -0pi -e 's/_reset\("fr" if french else "en", false\)/_reset("en", false)\n\t\t\t\t\tShop.grant(Shop.EVERYTHING)\n\t\t\t\t\tfor key in ["table", "back", "deck"]:\n\t\t\t\t\t\tSettings.put(key, "sakura")/' "$work/solitaire/tests/modes_test.gd"
+# The solved deal of the tests, in the language of the site and on the Cherry Blossom table.
+SITE_LANG="$lang" perl -0pi -e 's/_reset\("fr" if french else "en", false\)/_reset("$ENV{SITE_LANG}", false)\n\t\t\t\t\tShop.grant(Shop.EVERYTHING)\n\t\t\t\t\tfor key in ["table", "back", "deck"]:\n\t\t\t\t\t\tSettings.put(key, "sakura")/' "$work/solitaire/tests/modes_test.gd"
 
 # The collection opens on a locked duelist: the site must not reveal the statistics and abilities the game keeps secret.
 perl -0pi -e 's/var _shown: StringName/var _shown: StringName = &"automaton"/' "$work/itchy_trigger/scripts/ui/CharactersScreen.gd"
 
+# A copy of the games that was never opened in Godot has no imported pictures or sounds.
+for game in itchy_trigger solitaire; do godot --headless --path "$work/$game" --import > "$work/import-$game.log" 2>&1; done
+
 # One window at a time, on top: macOS draws nothing in a covered window, and characters would be missing.
-run() { local game="$1"; shift; perl -e 'alarm 110; exec @ARGV' godot --always-on-top --path "$work/$game" --language en --resolution 1080x2160 "$@" > "$work/$RANDOM.log" 2>&1; }
+run() { local game="$1"; shift; perl -e 'alarm 110; exec @ARGV' godot --always-on-top --path "$work/$game" --language "$lang" --resolution 1080x2160 "$@" > "$work/$RANDOM.log" 2>&1; }
 film() { local game="$1" name="$2"; shift 2; run "$game" --write-movie "$work/$name.avi" --fixed-fps 30 "$@"; }
 
 ( FOE=ronin GUN=gold film itchy_trigger it1 res://tests/Shots.tscn -- "$work/it" demo duel:billy

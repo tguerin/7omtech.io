@@ -49,7 +49,7 @@ export default async function PostPage({ params }: Props) {
         <Markdown source={post.body} />
         {game && (
           <p className="mt-12">
-            <Link href={`/games/${game.slug}/`} className="btn btn-primary">Discover {game.name}</Link>
+            <a href={`/games/${game.slug}/`} className="btn btn-primary">Discover {game.name}</a>
           </p>
         )}
       </div>

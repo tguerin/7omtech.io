@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { legalPath } from "@/components/games/legalLabels";
-import { gameList } from "@/data/games";
+import { gameList, gamePath } from "@/data/games";
 import { site } from "@/data/site";
 import { getLegalText, type Lang } from "@/lib/legal";
 import { getPostMetas } from "@/lib/posts";
@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 const LANGS: Lang[] = ["en", "fr"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/studio/", "/devlogs/", "/resume/", "/legal/", ...gameList.map((game) => `/games/${game.slug}/`)];
+  const pages = ["/", "/studio/", "/fr/studio/", "/devlogs/", "/resume/", "/legal/", ...gameList.flatMap((game) => LANGS.map((lang) => gamePath(lang, game.slug)))];
   return [
     ...pages.map((path) => ({ url: site.url + path })),
     ...getPostMetas().map((post) => ({ url: `${site.url}/devlogs/${post.slug}/`, lastModified: post.date })),

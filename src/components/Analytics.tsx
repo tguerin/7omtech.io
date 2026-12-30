@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useSyncExternalStore } from "react";
 import { site } from "@/data/site";
@@ -33,6 +34,7 @@ const save = (choice: Choice) => {
 /** Google Analytics, loaded only once the visitor has agreed (GDPR / CNIL). */
 export function Analytics() {
   const choice = useSyncExternalStore<Choice>(subscribe, read, () => "no");
+  const french = usePathname().startsWith("/fr/");
   const id = site.googleAnalyticsId;
 
   if (choice === "yes") {
@@ -51,10 +53,10 @@ export function Analytics() {
       aria-label="Analytics"
       className="glass fixed inset-x-3 bottom-3 z-40 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-tile bg-surface-low/95! px-4 py-2 sm:right-auto sm:left-4"
     >
-      <p className="text-sm">May I count your visit with Google Analytics?</p>
+      <p className="text-sm">{french ? "Puis-je compter votre visite avec Google Analytics ?" : "May I count your visit with Google Analytics?"}</p>
       <div className="flex gap-1">
-        <button type="button" onClick={() => save("no")} className="min-h-10 px-3 font-display text-sm font-semibold hover:text-accent">Decline</button>
-        <button type="button" onClick={() => save("yes")} className="min-h-10 px-3 font-display text-sm font-semibold hover:text-accent">Accept</button>
+        <button type="button" onClick={() => save("no")} className="min-h-10 px-3 font-display text-sm font-semibold hover:text-accent">{french ? "Refuser" : "Decline"}</button>
+        <button type="button" onClick={() => save("yes")} className="min-h-10 px-3 font-display text-sm font-semibold hover:text-accent">{french ? "Accepter" : "Accept"}</button>
       </div>
     </aside>
   );

@@ -1,5 +1,6 @@
 import cabinets from "./cabinets.json";
-import type { GameSlug } from "./types";
+import { gamesFr } from "./games.fr";
+import type { GameSlug, Lang } from "./types";
 
 export type LegalDoc = "terms" | "privacy" | "delete-account";
 
@@ -21,6 +22,9 @@ export interface Game {
   legal: LegalDoc[];
   faq: { question: string; answer: string }[];
 }
+
+/** What is translated, in games.fr.ts. */
+export type GameText = Pick<Game, "name" | "tagline" | "description" | "status" | "features" | "faq">;
 
 export const games: Record<GameSlug, Game> = {
   solitaire: {
@@ -78,6 +82,15 @@ export const games: Record<GameSlug, Game> = {
 };
 
 export const gameList = (Object.keys(cabinets) as GameSlug[]).map((slug) => games[slug]);
+
+/** The game in the language of the page: its texts, and its film. */
+export const gameIn = (slug: GameSlug, lang: Lang): Game =>
+  lang === "en" ? games[slug] : { ...games[slug], ...gamesFr[slug], poster: capture(lang, games[slug].poster) };
+
+/** Films and screens of the French games are in public/captures/fr. */
+export const capture = (lang: Lang, path: string) => (lang === "en" ? path : path.replace("/captures/", `/captures/${lang}/`));
+
+export const gamePath = (lang: Lang, slug: GameSlug) => `${lang === "fr" ? "/fr" : ""}/games/${slug}/`;
 
 const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 /** "Two games" */

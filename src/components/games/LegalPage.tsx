@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { gameList, type Game, type LegalDoc } from "@/data/games";
+import { gameIn, gameList, gamePath, type Game, type LegalDoc } from "@/data/games";
 import { formatDay } from "@/lib/format";
 import { getLegalText, type Lang } from "@/lib/legal";
 import { Markdown } from "@/components/Markdown";
@@ -29,8 +29,8 @@ export async function legalMetadata(params: LegalParams, lang: Lang): Promise<Me
   const { game, doc } = await resolve(params);
   const text = getLegalText(game.slug, doc, lang);
   return {
-    title: { absolute: `${game.name}: ${text.title}` },
-    description: `${text.title}, ${game.name}, 7omTech Studio.`,
+    title: { absolute: `${gameIn(game.slug, lang).name}${lang === "fr" ? " :" : ":"} ${text.title}` },
+    description: `${text.title}, ${gameIn(game.slug, lang).name}, 7omTech Studio.`,
     icons: { icon: `/games/${game.slug}/icon.png` },
     robots: text.draft ? { index: false } : undefined,
     alternates: {
@@ -52,7 +52,7 @@ export async function LegalPage({ params, lang }: { params: LegalParams; lang: L
       <div className="mx-auto max-w-[72ch]">
         <header className="pt-12 pb-8 sm:pt-16">
           <div className="flex flex-wrap items-center justify-between gap-x-4">
-            <Link href={`/games/${game.slug}/`} className="meta inline-flex min-h-11 items-center gap-2 hover:text-ink"><ArrowLeft size={14} /> {game.name}</Link>
+            <Link href={gamePath(lang, game.slug)} className="meta inline-flex min-h-11 items-center gap-2 hover:text-ink"><ArrowLeft size={14} /> {gameIn(game.slug, lang).name}</Link>
             <Link href={legalPath(other, game.slug, doc)} lang={other} hrefLang={other} className="inline-flex min-h-11 items-center text-accent hover:underline">{copy.other}</Link>
           </div>
           <h1 className="mt-4 text-[34px] leading-[1.12] font-bold tracking-[-0.03em] sm:text-5xl">{text.title}</h1>

@@ -3,9 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { LegalDoc } from "@/data/games";
-import type { GameSlug } from "@/data/types";
+import type { GameSlug, Lang } from "@/data/types";
 
-export type Lang = "en" | "fr";
+export type { Lang };
 
 export interface LegalText {
   title: string;

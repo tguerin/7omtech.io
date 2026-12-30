@@ -1,6 +1,6 @@
 import cabinetData from "@/data/cabinets.json";
-import { gameList, type Game } from "@/data/games";
-import type { GameSlug } from "@/data/types";
+import { gameIn, gameList, type Game } from "@/data/games";
+import type { GameSlug, Lang } from "@/data/types";
 
 /** Where everything stands, in metres. The hall gets longer by itself with every pair of games. */
 export interface CabinetLook {
@@ -16,7 +16,9 @@ export const looks: Record<GameSlug, CabinetLook> = cabinetData;
 
 export interface Spot {
   key: string;
+  /** In the language of the page. */
   game: Game;
+  lang: Lang;
   look: CabinetLook;
   x: number;
   z: number;
@@ -32,12 +34,13 @@ export const CABINET = { width: 0.72, height: 1.98, depth: 0.84 };
 export const ROOM = { left: -4.4, height: 3.45, depth: 9.5 };
 
 /** `copies` repeats the games, to try a longer hall while developing. */
-export function placeCabinets(copies = 1): Spot[] {
+export function placeCabinets(lang: Lang, copies = 1): Spot[] {
   return Array.from({ length: copies }, () => gameList).flat().map((game, i) => {
     const second = i % 2 === 1;
     return {
       key: `${game.slug}-${i}`,
-      game,
+      game: gameIn(game.slug, lang),
+      lang,
       look: looks[game.slug],
       x: FIRST + Math.floor(i / 2) * PAIR + (second ? IN_PAIR : 0),
       z: 0.62,
@@ -58,6 +61,8 @@ export const SIGN = { x: -1.98, y: 1.88, width: 1.92, height: (1.92 * 667) / 221
 export const SURFACES = ["brick", "wood", "concrete", "plaster"] as const;
 export type SurfaceName = (typeof SURFACES)[number];
 export const surfaceFiles = (name: SurfaceName) => ["color", "normal", "arm"].map((kind) => `/arcade/${name}-${kind}.webp`);
-export const artwork = (slug: string) => ["marquee", "side", "panel"].map((part) => `/arcade/${slug}/${part}.webp`);
+const printedInFrench = (slug: GameSlug) => "french" in cabinetData[slug];
+export const marquee = (slug: GameSlug, lang: Lang) => `/arcade/${slug}/marquee${lang === "fr" && printedInFrench(slug) ? "-fr" : ""}.webp`;
+export const artwork = (slug: GameSlug, lang: Lang) => [marquee(slug, lang), marquee(slug, lang).replace("marquee", "side"), `/arcade/${slug}/panel.webp`];
 /** Every picture the room waits for. */
-export const roomFiles = [...SURFACES.flatMap(surfaceFiles), "/arcade/floor.webp", "/arcade/sign.webp", ...gameList.flatMap(({ slug, poster }) => [...artwork(slug), poster])];
+export const roomFiles = (lang: Lang) => [...SURFACES.flatMap(surfaceFiles), "/arcade/floor.webp", "/arcade/sign.webp", ...gameList.flatMap(({ slug }) => [...artwork(slug, lang), gameIn(slug, lang).poster])];
