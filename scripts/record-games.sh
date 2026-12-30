@@ -25,15 +25,15 @@ perl -0pi -e 's/_reset\("fr" if french else "en", false\)/_reset("en", false)\n\
 # The collection opens on a locked duelist: the site must not reveal the statistics and abilities the game keeps secret.
 perl -0pi -e 's/var _shown: StringName/var _shown: StringName = &"automaton"/' "$work/itchy_trigger/scripts/ui/CharactersScreen.gd"
 
-run() { local game="$1"; shift; perl -e 'alarm 110; exec @ARGV' godot --path "$work/$game" --language en --resolution 1080x2160 "$@" > "$work/$RANDOM.log" 2>&1; }
+# One window at a time, on top: macOS draws nothing in a covered window, and characters would be missing.
+run() { local game="$1"; shift; perl -e 'alarm 110; exec @ARGV' godot --always-on-top --path "$work/$game" --language en --resolution 1080x2160 "$@" > "$work/$RANDOM.log" 2>&1; }
 film() { local game="$1" name="$2"; shift 2; run "$game" --write-movie "$work/$name.avi" --fixed-fps 30 "$@"; }
 
 ( FOE=ronin GUN=gold film itchy_trigger it1 res://tests/Shots.tscn -- "$work/it" demo duel:billy
   FOE=lady GUN=lightning film itchy_trigger it2 res://tests/Shots.tscn -- "$work/it2" demo duel:billy
-  SIZE=1080x2160 run itchy_trigger res://tests/Shots.tscn -- "$work/it" demo home characters shop leagues ) & a=$!
+  SIZE=1080x2160 run itchy_trigger res://tests/Shots.tscn -- "$work/it" demo home characters shop leagues )
 ( film solitaire so res://tests/Modes.tscn -- "$work/so-play" klondike default
-  run solitaire res://tests/Looks.tscn -- "$work/so" ) & b=$!
-wait $a; wait $b
+  run solitaire res://tests/Looks.tscn -- "$work/so" )
 
 encode=(-an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart)
 ffmpeg -v error -y -i "$work/it1.avi" -i "$work/it2.avi" -filter_complex "[0:v][1:v]concat=n=2:v=1,scale=720:-2:flags=lanczos" "${encode[@]}" "$out/itchy-trigger/play.mp4" &
