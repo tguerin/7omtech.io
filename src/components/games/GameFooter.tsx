@@ -7,8 +7,8 @@ import { legalLabels, legalPath } from "./legalLabels";
 const link = "inline-flex min-h-11 items-center text-[15px] text-muted transition-colors duration-150 hover:text-ink";
 
 const COPY = {
-  en: { by: "is made by Thomas, an indie game dev.", more: "More games", about: "About Thomas" },
-  fr: { by: "est un jeu indépendant, fait par Thomas.", more: "Autres jeux", about: "À propos de Thomas" },
+  en: { by: "is made by an indie game dev.", more: "More games", about: "About the dev" },
+  fr: { by: "est un jeu indépendant.", more: "Autres jeux", about: "Qui développe ?" },
 };
 
 /** The only door out of a game page: who made it, folded away. */

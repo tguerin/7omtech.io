@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  authors: [{ name: site.owner, url: site.url }],
+  authors: [{ name: site.studio, url: site.url }],
   icons: { icon: [{ url: "/images/favicons/favicon.svg", type: "image/svg+xml" }, { url: "/images/favicons/favicon.png" }] },
   openGraph: { siteName: site.name, type: "website", locale: "en_GB" },
   twitter: { card: "summary_large_image", creator: "@tom404_" },
