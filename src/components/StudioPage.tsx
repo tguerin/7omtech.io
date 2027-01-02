@@ -15,13 +15,13 @@ const COUNT_FR = ["Aucun", "Un", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept
 const COPY = {
   en: {
     title: `${site.studio}: the arcade`, description: (names: string) => `The arcade of ${site.studio}: ${names}. Each game runs on its own cabinet.`,
-    words: `${gameCount}, made by one person in Bordeaux. What you see on the screens is the real thing. Step up to one.`,
+    words: `${gameCount} by an indie game dev. What you see on the screens is the real thing. Step up to one.`,
     notes: "Notes from the back room", who: "Who runs this place?",
     thomas: "Thomas, a freelance Android and Flutter developer. The days go to client apps. The lights here come on afterwards.", job: "See the Day Job",
   },
   fr: {
     title: `${site.studio} : la salle d'arcade`, description: (names: string) => `La salle d'arcade de ${site.studio} : ${names}. Chaque jeu tourne sur sa propre borne.`,
-    words: `${COUNT_FR[gameList.length] ?? gameList.length} ${gameList.length > 1 ? "jeux faits" : "jeu fait"} par une seule personne, à Bordeaux. Ce que montrent les écrans, ce sont les vrais jeux. Approchez-vous d'une borne.`,
+    words: `${COUNT_FR[gameList.length] ?? gameList.length} ${gameList.length > 1 ? "jeux indépendants" : "jeu indépendant"}. Ce que montrent les écrans, ce sont les vrais jeux. Approchez-vous d'une borne.`,
     notes: "Dans l'arrière-boutique (en anglais)", who: "Qui tient la salle ?",
     thomas: "Thomas, développeur Android et Flutter indépendant. Les journées vont aux applications des clients. Ici, les lumières s'allument après.", job: "Voir mon métier (en anglais)",
   },
